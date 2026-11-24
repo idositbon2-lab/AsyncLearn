@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:Class="Views.TasksPage"
+             x:DataType="vm:TasksViewModel"
+             Title="{Binding Title}"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto" Padding="20" RowSpacing="15">
+
+     
+        <HorizontalStackLayout Grid.Row="0" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Start Task"
+                    Command="{Binding StartTaskCommand}"
+                    BackgroundColor="DodgerBlue"
+                    TextColor="White"
+                    FontAttributes="Bold" />
+
+            <Button Text="נקה הכל"
+                    Command="{Binding ClearAllCommand}"
+                    BackgroundColor="Firebrick"
+                    TextColor="White" />
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="5" HorizontalOptions="Center">
+            <Label Text="משימות שהסתיימו בהצלחה:" FontSize="16" FontAttributes="Bold" />
+            <Label Text="{Binding CompletedTasksCount}" FontSize="16" FontAttributes="Bold" TextColor="Green" />
+        </HorizontalStackLayout>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Tasks}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:TaskItemViewModel">
+                    <Border StrokeShape="RoundRectangle 8" Padding="12" Margin="0,5" Stroke="LightGray">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="8">
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding StatusText}"
+                                   FontAttributes="Bold" />
+
+                            <ProgressBar Grid.Row="1" Grid.Column="0"
+                                         Progress="{Binding Progress}"
+                                         ProgressColor="Green"
+                                         VerticalOptions="Center" />
+
+                            <Button Grid.Row="0" Grid.RowSpan="2" Grid.Column="1"
+                                    Text="Cancel"
+                                    Command="{Binding CancelCommand}"
+                                    IsEnabled="{Binding IsCancelEnabled}"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="3"
+                Text="חזרה לדף הבית"
+                Command="{Binding GoHomeCommand}"
+                HorizontalOptions="Fill" />
+
+    </Grid>
+</ContentPage>

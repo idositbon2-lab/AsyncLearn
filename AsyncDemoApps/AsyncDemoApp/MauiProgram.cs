@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using ViewModels;
+using Views;
 
 namespace AsyncDemoApp
 {
@@ -18,7 +20,8 @@ namespace AsyncDemoApp
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            builder.Services.AddTransient<TasksViewModel>();
+            builder.Services.AddTransient<TasksPage>();
             return builder.Build();
         }
     }

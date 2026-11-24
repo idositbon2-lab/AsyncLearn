@@ -19,5 +19,10 @@
                 Command="{Binding NavigateToAsyncDemoCommand}"
                 HeightRequest="50" />
 
+        <Button Text=".ניהול משימות אסינכרוניות"
+                Command="{Binding NavigateToTasksCommand}"
+                HeightRequest="50" />
+
+
     </VerticalStackLayout>
 </ContentPage>
